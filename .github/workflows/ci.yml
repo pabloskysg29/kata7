@@ -1,0 +1,37 @@
+
+name: Integracion continua
+
+on:
+  push:
+    branches:
+      - main
+      - 'intento-*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v6
+
+      - name: Configurar Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '27'
+          cache: maven
+
+      - name: Compilar, verificar y empaquetar
+        run: mvn -B -ntp clean verify
+
+      - name: Guardar JAR
+        uses: actions/upload-artifact@v7
+        with:
+          name: kata7-distribution
+          path: target/kata7-1.0.0.jar
+          if-no-files-found: error
+          retention-days: 14
