@@ -7,8 +7,8 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>software.ulpgc</groupId>
-    <artifactId>kata5</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <artifactId>kata7</artifactId>
+    <version>1.0.0</version>
 
     <properties>
         <maven.compiler.release>27</maven.compiler.release>

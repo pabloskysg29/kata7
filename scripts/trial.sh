@@ -43,7 +43,7 @@ start_replica() {
 
     echo "Arrancando $id en el puerto $port"
 
-    java -jar target/kata5-1.0-SNAPSHOT.jar \
+    java -jar target/kata7-1.0.0.jar \
         "$id" 0.0.0.0 "$service" "$port" \
         http://127.0.0.1:8500 > "$tmp/$id.log" 2>&1 &
 
