@@ -57,20 +57,22 @@ public final class Webservice {
 		try {
 			int n = Integer.parseInt(context.queryParam("n"));
 
-			if (n < 0 || n > 50) {
-				throw new NumberFormatException();
-			}
-
 			context.header("X-Node", id);
 			context.contentType("application/json");
 			context.result(gson.toJson(sequence(n)));
 
-		} catch (NumberFormatException e) {
+		} catch (IllegalArgumentException e) {
 			context.status(400).result("n debe estar entre 0 y 50");
 		}
 	}
 
-	private long[] sequence(int n) {
+	static long[] sequence(int n) {
+		if (n < 0 || n > 50) {
+			throw new IllegalArgumentException(
+					"n debe estar entre 0 y 50"
+			);
+		}
+
 		long[] result = new long[n];
 
 		long a = 0;
