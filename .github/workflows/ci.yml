@@ -1,11 +1,13 @@
 
-name: Integracion continua
+name: Integracion y entrega continua
 
 on:
   push:
     branches:
       - main
       - 'intento-*'
+    tags:
+      - 'v*'
 
 permissions:
   contents: read
@@ -25,7 +27,7 @@ jobs:
           java-version: '27'
           cache: maven
 
-      - name: Compilar, verificar y empaquetar
+      - name: Compilar, ejecutar pruebas y empaquetar
         run: mvn -B -ntp clean verify
 
       - name: Guardar JAR
@@ -35,3 +37,29 @@ jobs:
           path: target/kata7-1.0.0.jar
           if-no-files-found: error
           retention-days: 14
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v') && github.event.created == true
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Recuperar JAR
+        uses: actions/download-artifact@v8
+        with:
+          name: kata7-distribution
+          path: distribution
+
+      - name: Publicar release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ github.ref_name }}
+        run: |
+          gh release create "$VERSION" \
+            distribution/kata7-1.0.0.jar \
+            --verify-tag \
+            --generate-notes
